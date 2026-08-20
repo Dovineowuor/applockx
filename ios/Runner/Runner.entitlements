@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+	Family Controls entitlement — required for any Screen Time API use
+	(FamilyControls / ManagedSettings / DeviceActivity), which is the only
+	real path to app-blocking on iOS. Apple grants this per-app on request
+	via https://developer.apple.com/contact/request/family-controls-distribution
+	and it is NOT available by default even with a paid developer account.
+	Uncomment only once approved — an unapproved app with this entitlement
+	present will be rejected at App Store review / provisioning.
+	-->
+	<!--
+	<key>com.apple.developer.family-controls</key>
+	<true/>
+	-->
+
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)com.applockx.app</string>
+	</array>
+</dict>
+</plist>

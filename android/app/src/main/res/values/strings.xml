@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AppLockX</string>
+    <string name="accessibility_service_description">AppLockX uses this service to detect when a locked app is opened and redirect you back to the secure dashboard. No screen content is read or stored.</string>
+    <string name="notification_listener_description">AppLockX uses this service to mask sensitive notification content from locked apps on your lock screen.</string>
+</resources>
