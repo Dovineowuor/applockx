@@ -13,7 +13,7 @@ class AuthLocalDatasource {
 
   Future<void> savePin(String pin) async {
     final salt = PinHasher.generateSalt();
-    final hash = PinHasher.hash(pin, salt);
+    final hash = await PinHasher.hash(pin, salt);
     await _storage.write(AppConstants.keyPinSalt, salt);
     await _storage.write(AppConstants.keyPinHash, hash);
   }
@@ -22,7 +22,7 @@ class AuthLocalDatasource {
     final salt = await _storage.read(AppConstants.keyPinSalt);
     final expectedHash = await _storage.read(AppConstants.keyPinHash);
     if (salt == null || expectedHash == null) return false;
-    return PinHasher.verify(pin, salt, expectedHash);
+    return await PinHasher.verify(pin, salt, expectedHash);
   }
 
   Future<bool> getBiometricEnabled() async {

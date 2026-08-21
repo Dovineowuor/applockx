@@ -11,45 +11,45 @@ void main() {
       expect(salt1, isNot(equals(salt2)));
     });
 
-    test('hash produces consistent output for same input', () {
+    test('hash produces consistent output for same input', () async {
       final salt = PinHasher.generateSalt();
-      final hash1 = PinHasher.hash('1234', salt);
-      final hash2 = PinHasher.hash('1234', salt);
+      final hash1 = await PinHasher.hash('1234', salt);
+      final hash2 = await PinHasher.hash('1234', salt);
       expect(hash1, equals(hash2));
     });
 
-    test('hash produces different output for different PINs', () {
+    test('hash produces different output for different PINs', () async {
       final salt = PinHasher.generateSalt();
-      final hash1 = PinHasher.hash('1234', salt);
-      final hash2 = PinHasher.hash('5678', salt);
+      final hash1 = await PinHasher.hash('1234', salt);
+      final hash2 = await PinHasher.hash('5678', salt);
       expect(hash1, isNot(equals(hash2)));
     });
 
-    test('hash produces different output for different salts', () {
+    test('hash produces different output for different salts', () async {
       final salt1 = PinHasher.generateSalt();
       final salt2 = PinHasher.generateSalt();
-      final hash1 = PinHasher.hash('1234', salt1);
-      final hash2 = PinHasher.hash('1234', salt2);
+      final hash1 = await PinHasher.hash('1234', salt1);
+      final hash2 = await PinHasher.hash('1234', salt2);
       expect(hash1, isNot(equals(hash2)));
     });
 
-    test('verify returns true for correct PIN', () {
+    test('verify returns true for correct PIN', () async {
       final salt = PinHasher.generateSalt();
-      final hash = PinHasher.hash('1234', salt);
-      expect(PinHasher.verify('1234', salt, hash), isTrue);
+      final hash = await PinHasher.hash('1234', salt);
+      expect(await PinHasher.verify('1234', salt, hash), isTrue);
     });
 
-    test('verify returns false for incorrect PIN', () {
+    test('verify returns false for incorrect PIN', () async {
       final salt = PinHasher.generateSalt();
-      final hash = PinHasher.hash('1234', salt);
-      expect(PinHasher.verify('5678', salt, hash), isFalse);
+      final hash = await PinHasher.hash('1234', salt);
+      expect(await PinHasher.verify('5678', salt, hash), isFalse);
     });
 
-    test('verify returns false for wrong salt', () {
+    test('verify returns false for wrong salt', () async {
       final salt1 = PinHasher.generateSalt();
       final salt2 = PinHasher.generateSalt();
-      final hash = PinHasher.hash('1234', salt1);
-      expect(PinHasher.verify('1234', salt2, hash), isFalse);
+      final hash = await PinHasher.hash('1234', salt1);
+      expect(await PinHasher.verify('1234', salt2, hash), isFalse);
     });
   });
 }
